@@ -1,6 +1,7 @@
 import type { AiAnalysisResult, Submission, Project } from '@/types';
 
 import { mockAnalyze } from './mock';
+import { AI_PROVIDER } from './provider';
 
 // The browser-facing AI service ALWAYS routes production providers through
 // the Supabase Edge Function so that API keys never touch the client bundle.
@@ -13,11 +14,7 @@ export interface AnalyzeArgs {
   project: Project;
 }
 
-const PROVIDER = (import.meta.env.VITE_AI_PROVIDER ?? 'mock') as
-  | 'mock'
-  | 'anthropic'
-  | 'openai'
-  | 'edge';
+const PROVIDER = AI_PROVIDER;
 
 /**
  * Analyze a submission and return findings + score.
@@ -31,6 +28,15 @@ const PROVIDER = (import.meta.env.VITE_AI_PROVIDER ?? 'mock') as
 export async function analyzeSubmission(
   { submission, project }: AnalyzeArgs
 ): Promise<AiAnalysisResult> {
+  if (PROVIDER === 'unconfigured') {
+    // Fail loudly: a production build without VITE_AI_PROVIDER must never
+    // return plausible mock compliance verdicts as if they were real.
+    throw new Error(
+      'AI provider is not configured: set VITE_AI_PROVIDER=edge for ' +
+        'production analysis (or =mock only for an explicitly labelled demo).'
+    );
+  }
+
   if (PROVIDER === 'mock') {
     // Give the UI a moment to show the "processing" state so the transition
     // is visible even on a fast machine.

@@ -66,8 +66,11 @@ cp .env.example .env.local        # fill in Supabase URL + anon key
 npm run dev                       # http://localhost:5173
 ```
 
-The public pages render without a Supabase project. Analysis uses the mock
-AI provider by default (`VITE_AI_PROVIDER=mock`). Without Supabase env vars
+The public pages render without a Supabase project. In local development,
+analysis defaults to the mock AI provider (with a prominent DEMO / MOCK AI
+banner); in a production build `VITE_AI_PROVIDER` must be set explicitly —
+unset means analysis fails loudly rather than returning mock findings.
+Without Supabase env vars
 the login page says so and does not attempt to sign in. Log in with a real
 Supabase user to see live data on the dashboard.
 
@@ -79,7 +82,7 @@ Supabase user to see live data on the dashboard.
 |---|---|---|
 | `VITE_SUPABASE_URL` | For sign-in and data | Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | For sign-in and data | Supabase public anon key |
-| `VITE_AI_PROVIDER` | No (default `mock`) | `mock` or `edge` (Supabase Edge Function) |
+| `VITE_AI_PROVIDER` | **Yes in production** (dev default `mock`, banner-labelled) | `edge` for real analysis; `mock` only for an explicitly labelled demo |
 
 Provider keys (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`) live in **Supabase
 project secrets**, never in the browser bundle.
@@ -199,7 +202,7 @@ verification and rollback are in [`docs/DEPLOY.md`](./docs/DEPLOY.md).
 Version history is in [`CHANGELOG.md`](./CHANGELOG.md) (0.0.1 to 0.6.3).
 
 - Every authenticated page needs a Supabase project with the migrations applied. There is no offline demo data for those pages.
-- The default AI provider is a deterministic mock. Real analysis needs the Edge Function deployed with provider keys.
+- The mock AI provider is for local development / labelled demos only (banner shown). Production builds must set `VITE_AI_PROVIDER=edge`; unset fails loudly. Real analysis needs the Edge Function deployed with provider keys.
 - Password reset is handled by a workspace administrator from the Supabase dashboard. There is no self-service reset page.
 - Open follow-ups are tracked in [`docs/FOLLOWUPS.md`](./docs/FOLLOWUPS.md).
 
