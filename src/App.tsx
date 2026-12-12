@@ -7,6 +7,7 @@ import { RTLWrapper } from '@/components/common/RTLWrapper';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { CommandPaletteProvider } from '@/components/common/CommandPalette';
+import { AI_PROVIDER } from '@/services/ai/provider';
 
 import Landing from '@/pages/Landing';
 import Login from '@/pages/Login';
@@ -33,9 +34,37 @@ function LazyFallback() {
   );
 }
 
+function AiProviderBanner() {
+  if (AI_PROVIDER === 'mock') {
+    return (
+      <div
+        role="alert"
+        className="bg-amber-400 px-4 py-2 text-center text-sm font-semibold text-amber-950"
+      >
+        DEMO / MOCK AI — analysis findings are simulated and must not be
+        relied on for compliance decisions. Set VITE_AI_PROVIDER=edge for
+        real analysis.
+      </div>
+    );
+  }
+  if (AI_PROVIDER === 'unconfigured') {
+    return (
+      <div
+        role="alert"
+        className="bg-red-600 px-4 py-2 text-center text-sm font-semibold text-white"
+      >
+        AI NOT CONFIGURED — VITE_AI_PROVIDER is unset in this production
+        build, so analysis is disabled rather than returning mock findings.
+      </div>
+    );
+  }
+  return null;
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
+      <AiProviderBanner />
       <BrowserRouter>
         <AuthProvider>
           <RTLWrapper>
