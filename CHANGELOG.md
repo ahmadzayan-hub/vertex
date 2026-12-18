@@ -5,6 +5,9 @@ Notable changes to the VERTEX platform. Semantic versioning
 
 ## Unreleased
 
+- Demo hosting on Cloudflare Pages: `public/_headers` carries the
+  security headers from `vercel.json`, and `public/_redirects` gives
+  the single page sign-in fallback. See RailMind `docs/DEMO_HOSTING.md`.
 - Links from RailMind Agent OS. `/submissions/:id?focus=<finding id>`
   highlights and focuses that finding and shows a note with the
   platform id, or says that no finding matches. `rm_lang` sets the
