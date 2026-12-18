@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 import type { AiFinding } from '@/types';
 import { useLanguage } from '@/hooks/useLanguage';
 
@@ -6,6 +8,8 @@ import { EvidenceCitation } from './EvidenceCitation';
 
 interface Props {
   finding: AiFinding;
+  /** Highlighted because a RailMind link named it. Display only. */
+  focused?: boolean;
 }
 
 const TYPE_ICON: Record<string, string> = {
@@ -16,10 +20,29 @@ const TYPE_ICON: Record<string, string> = {
   recommendation: '★',
 };
 
-export function FindingCard({ finding }: Props) {
+export function FindingCard({ finding, focused = false }: Props) {
   const { t } = useLanguage();
+  const ref = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!focused || !ref.current) return;
+    ref.current.scrollIntoView?.({ block: 'center' });
+    ref.current.focus({ preventScroll: true });
+  }, [focused]);
   return (
-    <article className="rounded-lg border border-slate-200 bg-white p-4">
+    <article
+      ref={ref}
+      id={`finding-${finding.id}`}
+      tabIndex={focused ? -1 : undefined}
+      aria-current={focused ? 'true' : undefined}
+      className={`rounded-lg border bg-white p-4 ${
+        focused
+          ? 'border-vertex-600 ring-2 ring-vertex-100 focus:outline-none focus-visible:ring-vertex-500'
+          : 'border-slate-200'
+      }`}
+    >
+      {focused && (
+        <p className="mb-2 text-[11px] font-semibold text-vertex-700">{t('railmind.linkedFinding')}</p>
+      )}
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-2">
           <span

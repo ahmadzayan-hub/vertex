@@ -504,5 +504,12 @@
   "footer": {
     "copyright": "© {{year}} VERTEX. جميع الحقوق محفوظة.",
     "version": "الإصدار {{version}}"
+  },
+  "railmind": {
+    "openedMatch": "فُتحت من RailMind. الملاحظة المرتبطة مميزة أدناه.",
+    "openedMissing": "فُتحت من RailMind، لكن لا توجد ملاحظة في هذا التقديم تطابق الرابط. ربما أُعيد تحليله، أو ليست لديك صلاحية الوصول إليها.",
+    "platformId": "المعرّف في المنصة",
+    "back": "رجوع إلى RailMind",
+    "linkedFinding": "مرتبطة من RailMind"
   }
 }

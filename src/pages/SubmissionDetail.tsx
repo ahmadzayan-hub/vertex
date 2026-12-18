@@ -11,6 +11,7 @@ import { ApprovalPanel } from '@/components/submissions/ApprovalPanel';
 import { SeverityBadge } from '@/components/submissions/SeverityBadge';
 import { useSubmission } from '@/hooks/useSubmission';
 import { useLanguage } from '@/hooks/useLanguage';
+import { useRailMindLink } from '@/hooks/useRailMindLink';
 import { formatDate } from '@/utils/formatters';
 import type { AiFinding, Severity } from '@/types';
 
@@ -46,6 +47,7 @@ export default function SubmissionDetail() {
   const { id } = useParams<{ id: string }>();
   const { t, language } = useLanguage();
   const [tab, setTab] = useState<Tab>('findings');
+  const railmind = useRailMindLink();
 
   const {
     submission,
@@ -75,6 +77,8 @@ export default function SubmissionDetail() {
   }
 
   const grouped = groupFindings(findings);
+  const focusedId = railmind.focus && findings.some((f) => f.id === railmind.focus) ? railmind.focus : null;
+  const linked = Boolean(railmind.focus || railmind.platformEntity);
   const orderedSeverities: Severity[] = (Object.keys(SEVERITY_RANK) as Severity[]).sort(
     (a, b) => SEVERITY_RANK[a] - SEVERITY_RANK[b]
   );
@@ -138,6 +142,25 @@ export default function SubmissionDetail() {
           </div>
         </header>
 
+        {linked && (
+          <p
+            role="note"
+            className={`rounded-lg border px-4 py-3 text-sm ${
+              focusedId
+                ? 'border-vertex-100 bg-vertex-50 text-slate-800'
+                : 'border-amber-200 bg-amber-50 text-amber-900'
+            }`}
+          >
+            {focusedId ? t('railmind.openedMatch') : t('railmind.openedMissing')}
+            {railmind.platformEntity && (
+              <>
+                {' '}
+                {t('railmind.platformId')}: <code dir="ltr">{railmind.platformEntity}</code>
+              </>
+            )}
+          </p>
+        )}
+
         <div
           role="tablist"
           className="flex flex-wrap gap-1 border-b border-slate-200"
@@ -188,7 +211,7 @@ export default function SubmissionDetail() {
                         </span>
                       </div>
                       {grouped[sev].map((f) => (
-                        <FindingCard key={f.id} finding={f} />
+                        <FindingCard key={f.id} finding={f} focused={f.id === focusedId} />
                       ))}
                     </div>
                   )

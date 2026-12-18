@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeAll, describe, it, expect, vi } from 'vitest';
 
 import i18n from '@/utils/i18n';
@@ -73,5 +73,28 @@ describe('LoginForm', () => {
     await userEvent.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText(/workspace administrator/i)).toBeInTheDocument();
+  });
+
+  it('returns to the requested page with its RailMind link after sign-in', async () => {
+    const login = vi.fn().mockResolvedValue({ ok: true });
+    const value = { user: null, profile: null, session: null, loading: false, login, logout: vi.fn() } as unknown as AuthContextValue;
+    function Landed() {
+      const location = useLocation();
+      return <p>landed {location.pathname + location.search}</p>;
+    }
+    render(
+      <AuthContext.Provider value={value}>
+        <MemoryRouter initialEntries={[{ pathname: '/login', state: { from: { pathname: '/submissions/abc', search: '?focus=f1&rm_lang=en' } } }]}>
+          <Routes>
+            <Route path="/login" element={<LoginForm configured />} />
+            <Route path="/submissions/:id" element={<Landed />} />
+          </Routes>
+        </MemoryRouter>
+      </AuthContext.Provider>,
+    );
+    await userEvent.type(screen.getByLabelText('Email address'), 'a@b.co');
+    await userEvent.type(screen.getByLabelText('Password'), 'Password1');
+    await userEvent.click(screen.getByRole('button', { name: 'Log in' }));
+    expect(await screen.findByText('landed /submissions/abc?focus=f1&rm_lang=en')).toBeInTheDocument();
   });
 });

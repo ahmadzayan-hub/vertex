@@ -5,9 +5,10 @@ import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/hooks/useLanguage';
 import { validateEmail, validatePassword } from '@/utils/formatters';
 import { isSupabaseConfigured } from '@/utils/supabase';
+import { returnPath } from '@/utils/railmindLink';
 
 interface LocationState {
-  from?: { pathname?: string };
+  from?: { pathname?: string; search?: string; hash?: string };
 }
 
 interface LoginFormProps {
@@ -20,7 +21,7 @@ export function LoginForm({ configured = isSupabaseConfigured }: LoginFormProps 
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as LocationState | null)?.from?.pathname ?? '/dashboard';
+  const from = returnPath((location.state as LocationState | null)?.from);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

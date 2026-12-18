@@ -7,6 +7,7 @@ import { RTLWrapper } from '@/components/common/RTLWrapper';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { CommandPaletteProvider } from '@/components/common/CommandPalette';
+import { RailMindLanguage } from '@/hooks/useRailMindLink';
 
 import Landing from '@/pages/Landing';
 import Login from '@/pages/Login';
@@ -37,6 +38,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <BrowserRouter>
+        <RailMindLanguage />
         <AuthProvider>
           <RTLWrapper>
             <CommandPaletteProvider>

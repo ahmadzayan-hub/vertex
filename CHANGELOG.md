@@ -3,6 +3,20 @@
 Notable changes to the VERTEX platform. Semantic versioning
 (major.minor.patch) once we cut a 1.0.0 tag.
 
+## Unreleased
+
+- Links from RailMind Agent OS. `/submissions/:id?focus=<finding id>`
+  highlights and focuses that finding and shows a note with the
+  platform id, or says that no finding matches. `rm_lang` sets the
+  language before the first render. With `VITE_RAILMIND_URL` set, the
+  sidebar shows "Back to RailMind". Read only. See
+  `docs/railmind-links.md`.
+- Sign-in kept only the path of the requested page and dropped its
+  query string and hash. The full location now survives sign-in.
+- The sidebar was translated off-screen on desktop in both languages
+  (`ltr:`/`rtl:` translate variants outranked `md:translate-x-0`). It
+  is visible again from the `md` breakpoint.
+
 ## 0.6.3 - Follow-ups sweep
 
 Shipped every remaining FOLLOWUPS item that can land without

@@ -87,3 +87,10 @@ Supabase Cron) rather than trusting a human to run it.
 `charts` is 108 KB gzip because recharts pulls in the entire d3 module
 graph. If the Analytics page ever ships without a couple of chart
 types, dynamically import only what each page uses.
+
+## Arabic mobile layout overflow
+
+At 390 px wide in Arabic, the dashboard is 525 px wide, so the page
+scrolls sideways and content is cut. Seen on 2026-12-18 with and
+without the RailMind link change, so it predates it. Cause not
+diagnosed yet. Fix it and add a mobile RTL screenshot check.

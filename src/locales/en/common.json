@@ -504,5 +504,12 @@
   "footer": {
     "copyright": "© {{year}} VERTEX. All rights reserved.",
     "version": "Version {{version}}"
+  },
+  "railmind": {
+    "openedMatch": "Opened from RailMind. The linked finding is highlighted below.",
+    "openedMissing": "Opened from RailMind, but no finding in this submission matches the link. It may have been re-analysed, or you may not have access to it.",
+    "platformId": "Platform id",
+    "back": "Back to RailMind",
+    "linkedFinding": "Linked from RailMind"
   }
 }

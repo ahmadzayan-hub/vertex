@@ -2,8 +2,15 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import App from './App';
-import './utils/i18n';
+import i18n from './utils/i18n';
+import { parseRailMindLink } from './utils/railmindLink';
 import './styles/globals.css';
+
+// A RailMind link may ask for a language. Apply it before the first render:
+// components subscribe to language changes only after they mount, so a change
+// made from an effect on first load would leave <html dir> behind.
+const linkedLanguage = parseRailMindLink(window.location.search).lang;
+if (linkedLanguage) void i18n.changeLanguage(linkedLanguage);
 
 const root = document.getElementById('root');
 if (!root) {

@@ -1,6 +1,10 @@
 import { NavLink } from 'react-router-dom';
 
 import { useLanguage } from '@/hooks/useLanguage';
+import { railMindUrl } from '@/utils/railmindLink';
+
+/** Shared navigation with RailMind Agent OS: shown only when VITE_RAILMIND_URL is https (or localhost). */
+const RAILMIND_URL = railMindUrl(import.meta.env.VITE_RAILMIND_URL as string | undefined);
 
 interface SidebarProps {
   open: boolean;
@@ -45,7 +49,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           'fixed top-16 z-30 h-[calc(100vh-4rem)] w-72 transform overflow-y-auto border-slate-200 bg-white transition-transform duration-200 ease-in-out',
           'inset-inline-start-0 border-inline-end',
           open ? 'translate-x-0' : 'rtl:translate-x-full ltr:-translate-x-full',
-          'md:sticky md:top-16 md:translate-x-0 md:w-64 lg:w-72',
+          'md:sticky md:top-16 md:translate-x-0 md:ltr:translate-x-0 md:rtl:translate-x-0 md:w-64 lg:w-72',
         ].join(' ')}
       >
         <nav aria-label={t('nav.main')} className="px-3 py-4">
@@ -73,6 +77,16 @@ export function Sidebar({ open, onClose }: SidebarProps) {
               </li>
             ))}
           </ul>
+          {RAILMIND_URL && (
+            <a
+              href={RAILMIND_URL}
+              rel="noopener noreferrer"
+              className="mt-4 flex items-center gap-3 rounded-lg border-t border-slate-200 px-3 py-3 text-sm font-medium text-vertex-700 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-vertex-500 focus-visible:ring-offset-2"
+            >
+              <span aria-hidden="true" className="text-base">↩</span>
+              <span>{t('railmind.back')}</span>
+            </a>
+          )}
         </nav>
       </aside>
     </>
